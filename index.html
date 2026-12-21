@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design Toolkit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Toolkit">
+<meta name="theme-color" content="#eef3f4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="vendor/fonts.css">
+<script src="app.js"></script>
+<style>
+:root { --bg:#eef3f4; --panel:#fff; --ink:#13222b; --muted:#5a6c76; --line:#d3dde1; --hvac:#0a6a86; --plb:#1d5c9e; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1417; --panel:#142025; --ink:#e2ebee; --muted:#93a6af; --line:#263840; --hvac:#4db6d4; --plb:#6eaaea; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100dvh; background:var(--bg); color:var(--ink); font:16px/1.45 "Barlow", system-ui, -apple-system, sans-serif;
+  padding: max(28px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 22px; }
+.eyebrow { margin:0; font:500 13px "Barlow Condensed", sans-serif; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+h1 { margin:2px 0 0; font:600 clamp(34px, 8vw, 48px)/1.05 "Barlow Condensed", sans-serif; }
+.cards { display:grid; gap:14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+a.card { display:grid; gap:8px; padding:20px; border:1px solid var(--line); border-left:6px solid var(--c); border-radius:12px; background:var(--panel); color:var(--ink); text-decoration:none; }
+a.card:active { transform: scale(.985); }
+a.card:focus-visible { outline:2px solid var(--c); outline-offset:2px; }
+.card h2 { margin:0; font:600 26px/1.1 "Barlow Condensed", sans-serif; color: var(--c); }
+.card p { margin:0; color:var(--muted); font-size:15px; }
+.go { font-weight:600; color:var(--c); }
+.note { margin:0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Mechanical and plumbing design</p>
+    <h1>Design Toolkit</h1>
+  </header>
+  <div class="cards">
+    <a class="card" href="hvac.html" style="--c:var(--hvac)">
+      <h2>HVAC Design Toolkit</h2>
+      <p>Psychrometrics, airflow, duct sizing, fans, hydronic piping, kitchen loads, ventilation, climatic design data.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="plumbing.html" style="--c:var(--plb)">
+      <h2>Plumbing Design Toolkit</h2>
+      <p>Water pipe and heater sizing, recirculation, booster pumps, sanitary and storm drainage, grease interceptors, gas piping, sprinkler and fire pump hydraulics.</p>
+      <span class="go">Open →</span>
+    </a>
+  </div>
+  <p class="note">Works offline once opened. Your inputs are saved on this device.</p>
+</main>
+</body>
+</html>
